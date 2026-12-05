@@ -58,10 +58,10 @@ app.post('/pair', async (req, res) => {
             await saveCreds();
             const creds = await fs.readFile(path.join(dir, 'creds.json'));
             const archive = { format: 'keith-multifile-auth-v1', files: { 'creds.json': creds.toString('base64') } };
-            const session = 'ADEZ;;;' + zlib.gzipSync(JSON.stringify(archive)).toString('base64');
+            const session = 'YOBIH;;;' + zlib.gzipSync(JSON.stringify(archive)).toString('base64');
             const me = sock.user.id.split(':')[0] + '@s.whatsapp.net';
             await sock.sendMessage(me, { text: session });
-            await sock.sendMessage(me, { text: '⚡ ADEZ NEXUS ⚡\nThe message above is your SESSION. Never share it.\n\nPOWERED BY ADEZ TECH' });
+            await sock.sendMessage(me, { text: '⚡ YOBIH BUG BOT ⚡\nThe message above is your SESSION. Never share it.\n\nPOWERED BY DEV YOBIH' });
             await delay(3000);
             await cleanup();
           } else if (connection === 'close') {
@@ -82,4 +82,4 @@ app.post('/pair', async (req, res) => {
   }
 });
 
-app.listen(process.env.PORT || 3000, () => console.log('ADEZ NEXUS pair site running'));
+app.listen(process.env.PORT || 3000, () => console.log('YOBIH BUG BOT pair site running'));
